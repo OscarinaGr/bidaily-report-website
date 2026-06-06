@@ -1,4 +1,31 @@
-import { supabase } from '../lib/supabaseClient'
+import supabase from '../lib/supabaseClient'
+
+// GROUP REPORT ENTRIES SERVICES
+export async function getLatestReportsByUser() {
+  const { data, error } = await supabase
+    .from("report_entries")
+    .select(`
+      *,
+      profiles(username),
+      goals(name)
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+
+  const latestByUser = new Map();
+
+  for (const report of data) {
+    if (!latestByUser.has(report.user_id)) {
+      latestByUser.set(report.user_id, report);
+    }
+  }
+
+  return Array.from(latestByUser.values());
+}
+
+// PERSONAL REPORT ENTRIES SERVICES
+// ===========================================================
 
 // Get report entries for a specific user
 export async function getEntries(userId) {

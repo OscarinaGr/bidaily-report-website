@@ -1,0 +1,12 @@
+.divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* Left line, Text, Right line */
+  align-items: center;
+  gap: 16px;                         /* Spacing around the text */
+}
+
+/* Draws a line across the empty grid cells */
+.divider::before, .divider::after { 
+  content: ""; 
+  border-top: 2px solid var(--border); 
+}
