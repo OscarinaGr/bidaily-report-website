@@ -32,12 +32,11 @@ function App() {
 
   return (
     <BrowserRouter>
-      
-      <div>
-        <Link to="/">Dashboard</Link>
-        <Link to="/add">Add Report</Link>
-        <Link to="/history">History</Link>
-        <Link to="/profile">Profile</Link>
+      <div className="navigation-bar">
+        <Link className="navigation-link" to="/">Dashboard</Link>
+        <Link className="navigation-link" to="/add">Add Report</Link>
+        <Link className="navigation-link" to="/history">History</Link>
+        <Link className="navigation-link" to="/profile">Profile</Link>
       </div>
       <Routes>
         <Route path="/" element={<Dashboard />} />
