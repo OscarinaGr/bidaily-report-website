@@ -1,17 +1,46 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { BrowserRouter } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+
 import './App.css'
+import supabase from './lib/supabaseClient.js'
+import Login from './pages/Login.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import AddReport from './pages/AddReport.jsx'
+import History from './pages/History.jsx'
+import Profile from './pages/Profile.jsx'
+
+import Navbar from './components/Navbar.jsx'
 
 function App() {
+  const [user, setUser] = useState(null)
+  
+  useEffect(() => {
+    async function loadUser() {
+      const {
+        data: { user }
+      } = await supabase.auth.getUser()
+
+      setUser(user)
+    }
+
+    loadUser()
+  }, [])
+
+  if(!user) {
+    return <Login />
+  }
 
   return (
-    <>
-      <section id="center">
-        <p>Hello</p>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="add" element={<AddReport />} />
+        <Route path="history" element={<History />} />
+        <Route path="profile" element={<Profile />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

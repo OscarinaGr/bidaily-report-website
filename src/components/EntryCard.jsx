@@ -1,15 +1,18 @@
+import GoalBadge from './GoalBadge';
+
 export default function EntryCard({ entry }) {
     return (
         <div className="entry-card">
             <div className="entry-card-header">
-                <h2>{entry.username}</h2>
-                <span>{entry.goal_id}</span>
+                <span>{entry.profiles.username}</span>
+                <GoalBadge goal={entry.goals} />
             </div>
             <div className="entry-card-body">
-                <p>{entry.description}</p>
+                <span>{entry.content}</span>
             </div>
             <div className="entry-card-footer">
-                <button>Read More</button>
+                <span>{entry.created_at}</span>
+                <span>{entry.duration_minutes} minutes</span>
             </div>
         </div>
     );

@@ -4,7 +4,11 @@ import { supabase } from '../lib/supabaseClient'
 export async function getEntries(userId) {
   const { data, error } = await supabase
     .from('report_entries')
-    .select('*')
+    .select(`
+      *,
+      profiles(username),
+      goals(name)
+    `)
     .eq('user_id', userId)
 
   if (error) {
