@@ -1,7 +1,13 @@
 import supabase from '../lib/supabaseClient'
 
+const PERIOD_DAYS = 2;
+const FIRST_PERIOD = new Date("2026-06-01")
+
 // GROUP REPORT ENTRIES SERVICES
-export async function getLatestReportsByUser() {
+// ===========================================================
+
+// Get all reports
+export async function getReports() {
   const { data, error } = await supabase
     .from("report_entries")
     .select(`
@@ -9,19 +15,89 @@ export async function getLatestReportsByUser() {
       profiles(username),
       goals(name)
     `)
-    .order("created_at", { ascending: false });
 
-  if (error) throw error;
+  if (error) console.log(JSON.stringify(error, null, 2));
 
-  const latestByUser = new Map();
+  return data;
+}
 
-  for (const report of data) {
-    if (!latestByUser.has(report.user_id)) {
-      latestByUser.set(report.user_id, report);
+export function getPeriodKey(dateString) {
+    const date = new Date(dateString);
+
+    const diffDays = Math.floor(
+        (date - FIRST_PERIOD) /
+        (1000 * 60 * 60 * 24)
+    );
+
+    return Math.floor(diffDays / PERIOD_DAYS);
+}
+
+export function getPeriodLabel(periodKey = getPeriodKey()) {
+    const startDate = new Date(FIRST_PERIOD);
+
+    startDate.setDate(
+        startDate.getDate() +
+        periodKey * PERIOD_DAYS
+    );
+
+    const endDate = new Date(startDate);
+
+    endDate.setDate(
+        endDate.getDate() +
+        PERIOD_DAYS - 1
+    );
+
+    return `${startDate.getDate()}-${endDate.getDate()} ${
+        startDate.toLocaleString('en-US', { month: 'short' })
+    } ${startDate.getFullYear()} Period`;
+}
+
+// PERIOD GROUPING
+export function groupReportsByPeriod(reports) {
+  const groups = new Map();
+
+  for (const report of reports) {
+    const key = getPeriodKey(report);
+
+    if (!groups.has(key)) {
+      groups.set(key, []);
     }
+
+    groups.get(key).push(report);
   }
 
-  return Array.from(latestByUser.values());
+  return groups;
+}
+
+export async function getCurrentPeriodReportsByUser() {
+  const reports = await getReports();
+
+  const currentPeriod = getPeriodKey(new Date());
+
+  const grouped = {};
+
+  for (const report of reports) {
+    const reportPeriod = getPeriodKey(report.created_at);
+
+    if (reportPeriod !== currentPeriod) {
+      continue;
+    }
+
+    if (!grouped[report.user_id]) {
+      grouped[report.user_id] = {
+        id: report.user_id,
+        user: report.profiles,
+        reports: []
+      };
+    }
+
+    grouped[report.user_id].reports.push(report);
+  }
+
+  return {
+    periodLabel: getPeriodLabel(currentPeriod),
+    data: Object.values(grouped)
+  };
 }
 
 // PERSONAL REPORT ENTRIES SERVICES

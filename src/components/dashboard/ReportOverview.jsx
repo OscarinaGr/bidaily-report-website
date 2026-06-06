@@ -1,27 +1,33 @@
 import './ReportOverview.css'
 
-import '../../services/entriesService.js'
-import { getLatestReportsByUser } from '../../services/entriesService.js'
+import { useState } from 'react'
+import { useEffect } from 'react'
+
+import { getCurrentPeriodReportsByUser } from '../../services/entriesService.js'
+
+import ReportOverviewCard from './ReportOverviewCard.jsx'
 
 export default function ReportOverview() {
-    const users = getLatestReportsByUser()
-    console.log(users)
+    const [users, setUsers] = useState([]);
+    const [periodLabel, setPeriodLabel] = useState("");
+
+    useEffect(() => {
+        async function loadUsers() {
+            const { periodLabel, data } = await getCurrentPeriodReportsByUser();
+            setUsers(data);
+            setPeriodLabel(periodLabel);
+        }
+
+        loadUsers();
+    }, [])
+
+    console.log(users);
+    console.log(users.map);
     
     return (
-    <div className="carousel">
-      {users.map(user => (
-        <div key={user.id} className="card">
-          <h3>{user.username}</h3>
-
-          <p className="period">
-            {user.username}
-          </p>
-
-          <p className="content">
-            {user.username}
-          </p>
+        <div>
+            <h1>{periodLabel}</h1>
+            <ReportOverviewCard users={users} />
         </div>
-      ))}
-    </div>
-  );
+    );
 }
