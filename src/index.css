@@ -1,15 +1,16 @@
 :root {
-  --bg: #ffe3e2;
-  --text: #000000;
-  --accent: #8885a2;
+  --primary: #ffe3e2;
+  --bg: #f7f5f7;
+  --text: #222;
+  --text-muted: #777;
+  --accent: #b8b3cc;
+  /* --accent: #8885a2; */
   --border: rgba(0, 0, 0, 0.08);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 }
-
-
 
 body {
   margin: 0;
@@ -20,7 +21,7 @@ body {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
+  border-inline: 2px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -35,9 +36,9 @@ h2 {
 }
 
 h1 {
-  font-size: 56px;
+  font-size: 48px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
+  margin: 20px 0;
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
@@ -54,6 +55,7 @@ h2 {
 }
 p {
   margin: 0;
+  font-family: var(--sans);
 }
 
 code,
@@ -69,6 +71,11 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--bg);
+}
+
+.little-body {
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
 /* :root {

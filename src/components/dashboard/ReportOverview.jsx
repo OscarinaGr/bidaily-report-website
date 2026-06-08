@@ -1,5 +1,3 @@
-import './ReportOverview.css'
-
 import { useState } from 'react'
 import { useEffect } from 'react'
 
@@ -20,13 +18,10 @@ export default function ReportOverview() {
 
         loadUsers();
     }, [])
-
-    console.log(users);
-    console.log(users.map);
     
     return (
         <div>
-            <h1>{periodLabel}</h1>
+            <h2>{periodLabel}</h2>
             <ReportOverviewCard users={users} />
         </div>
     );

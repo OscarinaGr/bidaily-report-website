@@ -1,76 +1,29 @@
 import supabase from '../lib/supabaseClient'
+import { getPeriodKey, getPeriodLabel } from '../utils/dateUtils.js'
+import errorStringing from '../utils/errorUtils.js';
 
-const PERIOD_DAYS = 2;
-const FIRST_PERIOD = new Date("2026-06-01")
+import { useState } from 'react'
+import { useEffect } from 'react'
 
 // GROUP REPORT ENTRIES SERVICES
 // ===========================================================
 
 // Get all reports
-export async function getReports() {
-  const { data, error } = await supabase
+export function getReports() {
+  return supabase
     .from("report_entries")
     .select(`
       *,
       profiles(username),
       goals(name)
     `)
-
-  if (error) console.log(JSON.stringify(error, null, 2));
-
-  return data;
 }
 
-export function getPeriodKey(dateString) {
-    const date = new Date(dateString);
-
-    const diffDays = Math.floor(
-        (date - FIRST_PERIOD) /
-        (1000 * 60 * 60 * 24)
-    );
-
-    return Math.floor(diffDays / PERIOD_DAYS);
-}
-
-export function getPeriodLabel(periodKey = getPeriodKey()) {
-    const startDate = new Date(FIRST_PERIOD);
-
-    startDate.setDate(
-        startDate.getDate() +
-        periodKey * PERIOD_DAYS
-    );
-
-    const endDate = new Date(startDate);
-
-    endDate.setDate(
-        endDate.getDate() +
-        PERIOD_DAYS - 1
-    );
-
-    return `${startDate.getDate()}-${endDate.getDate()} ${
-        startDate.toLocaleString('en-US', { month: 'short' })
-    } ${startDate.getFullYear()} Period`;
-}
-
-// PERIOD GROUPING
-export function groupReportsByPeriod(reports) {
-  const groups = new Map();
-
-  for (const report of reports) {
-    const key = getPeriodKey(report);
-
-    if (!groups.has(key)) {
-      groups.set(key, []);
-    }
-
-    groups.get(key).push(report);
-  }
-
-  return groups;
-}
-
+// Used for Report Overview
 export async function getCurrentPeriodReportsByUser() {
-  const reports = await getReports();
+  const { data: reports, error } = await getReports();
+
+  errorStringing(error);
 
   const currentPeriod = getPeriodKey(new Date());
 
@@ -98,6 +51,29 @@ export async function getCurrentPeriodReportsByUser() {
     periodLabel: getPeriodLabel(currentPeriod),
     data: Object.values(grouped)
   };
+}
+
+// Used for Report Feed
+export async function getLatestReports(limit = 20) {
+  const { data, error } = await getReports()
+  .order("created_at", {ascending: false})
+  .limit(limit);
+
+  errorStringing(error);
+  return data;
+}
+
+export function useLatestReports() {
+    const [reports, setReports] = useState([]);
+
+    useEffect(() => {
+        (async () => {
+            const data = await getLatestReports();
+            setReports(data || []);
+        })();
+    }, []);
+
+    return reports;
 }
 
 // PERSONAL REPORT ENTRIES SERVICES
