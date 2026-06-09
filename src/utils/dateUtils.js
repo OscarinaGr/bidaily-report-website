@@ -41,3 +41,24 @@ export function prettifyDate(dateString) {
         minute: "numeric"
     })
 }
+
+export function timeAgo(dateString) {
+    const rtf = new Intl.RelativeTimeFormat('en', {
+        numeric: 'auto',
+    });
+
+    const diff = new Date(dateString) - new Date();
+    
+    const diffSecond = Math.round(diff / 1000);
+    console.log(diffSecond);
+    if (Math.abs(diffSecond) < 60) return rtf.format(diffSecond, 'second');
+
+    const diffMinute = Math.round(diffSecond / 60);
+    if (Math.abs(diffMinute) < 60) return rtf.format(diffMinute, 'minute');
+
+    const diffHour = Math.round(diffMinute / 60);
+    if(Math.abs(diffHour) < 24) return rtf.format(diffHour, 'hour');
+
+    const diffDay = Math.round(diffHour / 24);
+    return rtf.format(diffDay, 'day');
+}

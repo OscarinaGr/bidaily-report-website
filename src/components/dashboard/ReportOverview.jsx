@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useEffect } from 'react'
 
-import { getCurrentPeriodReportsByUser } from '../../services/entriesService.js'
+import { getLastCompletedPeriodReportsByUser } from '../../services/entriesService.js'
 
+import styles from './ReportOverview.module.css'
 import ReportOverviewCard from './ReportOverviewCard.jsx'
 
 export default function ReportOverview() {
@@ -11,7 +12,7 @@ export default function ReportOverview() {
 
     useEffect(() => {
         async function loadUsers() {
-            const { periodLabel, data } = await getCurrentPeriodReportsByUser();
+            const { periodLabel, data } = await getLastCompletedPeriodReportsByUser();
             setUsers(data);
             setPeriodLabel(periodLabel);
         }
@@ -22,7 +23,11 @@ export default function ReportOverview() {
     return (
         <div>
             <h2>{periodLabel}</h2>
-            <ReportOverviewCard users={users} />
+            <div className={styles.carousel}>
+                {users.map(user => (
+                    <ReportOverviewCard user={user} />
+                ))}
+            </div>
         </div>
     );
 }

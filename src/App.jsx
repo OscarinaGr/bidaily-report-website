@@ -7,8 +7,9 @@ import './App.css'
 import supabase from './lib/supabaseClient.js'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
-import AddReport from './pages/AddReport.jsx'
-import History from './pages/History.jsx'
+import ReportsManager from './pages/ReportsManager.jsx'
+import Calendar from './pages/Calendar.jsx'
+import Socials from './pages/Socials.jsx'
 import Profile from './pages/Profile.jsx'
 
 function App() {
@@ -34,14 +35,16 @@ function App() {
     <BrowserRouter>
       <div className="navigation-bar">
         <Link className="navigation-link" to="/">Dashboard</Link>
-        <Link className="navigation-link" to="/add">Add Report</Link>
-        <Link className="navigation-link" to="/history">History</Link>
+        <Link className="navigation-link" to="/reports">Reports Manager</Link>
+        <Link className="navigation-link" to="/calendar">Calendar</Link>
+        <Link className="navigation-link" to="/socials">Socials</Link>
         <Link className="navigation-link" to="/profile">Profile</Link>
       </div>
       <Routes>
         <Route path="/" element={<Dashboard />} />
-        <Route path="add" element={<AddReport />} />
-        <Route path="history" element={<History />} />
+        <Route path="reports" element={<ReportsManager />} />
+        <Route path="calendar" element={<Calendar />} />
+        <Route path="socials" element={<Socials />} />
         <Route path="profile" element={<Profile />} />
       </Routes>
     </BrowserRouter>
