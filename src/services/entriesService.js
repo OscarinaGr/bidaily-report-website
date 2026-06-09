@@ -19,41 +19,6 @@ export function getReports() {
     `)
 }
 
-// Used for Report Overview
-// export async function getLastCompletedPeriodReportsByUser() {
-//   const { data: reports, error } = await getReports();
-
-//   errorStringing(error);
-
-//   const lastPeriod = getPeriodKey(new Date()) - 1;
-
-//   const grouped = {};
-
-//   for (const report of reports) {
-//     const reportPeriod = getPeriodKey(report.created_at);
-
-//     if (reportPeriod !== lastPeriod) {
-//       continue;
-//     }
-
-//     if (!grouped[report.user_id]) {
-//       grouped[report.user_id] = {
-//         id: report.user_id,
-//         user: report.profiles,
-//         reports: []
-//       };
-//     }
-
-//     grouped[report.user_id].reports.push(report);
-//   }
-
-//   return {
-//     periodLabel: getPeriodLabel(lastPeriod),
-//     data: Object.values(grouped)
-//   };
-// }
-
-
 export async function getLastCompletedPeriodReportsByUser() {
   const { data: reports, error } = await getReports();
 
@@ -142,6 +107,28 @@ export async function getEntries(userId) {
     throw error
   }
   return data
+}
+
+export async function getEntriesByGoal(userId) {
+  const entries = await getEntries(userId);
+
+  const grouped = {};
+
+  for(const entry of entries) {
+    const goalId = entry.goal_id;
+
+    if(!grouped[goalId]) {
+      grouped[goalId] = {
+        goal_id: goalId,
+        goal: entry.goals,
+        entries: []
+      };
+    }
+
+    grouped[goalId].entries.push(entry);
+  }
+
+  return Object.values(grouped);
 }
 
 // Create entry for a specific user

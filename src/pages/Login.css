@@ -25,7 +25,6 @@
 .submit-button {
     font-family: var(--sans);
     font-size: 1.2rem;
-    color: #fff;
     background-color: var(--accent);
     border-radius: 2rem;
 

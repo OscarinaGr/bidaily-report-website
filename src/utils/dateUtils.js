@@ -50,7 +50,7 @@ export function timeAgo(dateString) {
     const diff = new Date(dateString) - new Date();
     
     const diffSecond = Math.round(diff / 1000);
-    console.log(diffSecond);
+    
     if (Math.abs(diffSecond) < 60) return rtf.format(diffSecond, 'second');
 
     const diffMinute = Math.round(diffSecond / 60);
