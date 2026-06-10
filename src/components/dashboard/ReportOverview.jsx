@@ -25,7 +25,7 @@ export default function ReportOverview() {
             <h2>{periodLabel}</h2>
             <div className={styles.carousel}>
                 {users.map(user => (
-                    <ReportOverviewCard user={user} />
+                    <ReportOverviewCard key={user.id} user={user} />
                 ))}
             </div>
         </div>

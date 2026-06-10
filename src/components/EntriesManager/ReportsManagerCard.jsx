@@ -1,6 +1,7 @@
-import { prettifyDate } from '../../utils/dateUtils';
 import styles from './ReportsManagerCard.module.css';
+
 import { MoreVertical } from 'lucide-react';
+import ReportContent from '../ReportContent';
 
 export default function ReportsManagerCard({ entryGroup }) {
     return (
@@ -10,11 +11,7 @@ export default function ReportsManagerCard({ entryGroup }) {
             </div>
             {entryGroup.entries.map(entry => (
                 <div key={entry.id} className={styles.individualReport}>
-                    <div className={styles.reportLeft}>
-                        <p>{entry.content}</p>
-                        <p className="little-body">{prettifyDate(entry.created_at)}</p>
-                        <p className="little-body">{entry.duration_minutes ?? "No"} minute(s) of duration</p>
-                    </div>
+                    <ReportContent className={styles.reportLeft} entry={entry}/>
                     <div className={styles.reportRight}>
                         <button type="button" aria-label="More options" className={styles.reportOptions}>
                             <MoreVertical />

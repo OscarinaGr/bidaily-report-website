@@ -27,19 +27,10 @@
     padding: 0 1rem;
 }
 
-.content {
+.individualReport {
     padding: 1rem;
-}
-.content p {
-    justify-content: flex-start;
-    text-align: left;
-}
-
-.footer {
     background-color: var(--bg);
     display: flex;
-    flex-direction: row;
-    padding: 1rem;
-    padding-top: 0;
-    justify-content: space-between;
+    flex-direction: column;
+    padding-top: 0.5rem;
 }

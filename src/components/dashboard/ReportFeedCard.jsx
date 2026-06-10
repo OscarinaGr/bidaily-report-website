@@ -1,5 +1,6 @@
 import styles from './ReportFeedCard.module.css'
-import { prettifyDate, timeAgo } from '../../utils/dateUtils.js'
+import { timeAgo } from '../../utils/dateUtils.js'
+import ReportContent from '../ReportContent.jsx'
 
 export default function ReportFeedCard({ report }) {
     return (
@@ -9,14 +10,9 @@ export default function ReportFeedCard({ report }) {
                 <p><strong>{report.goals.name}</strong></p>
                 <p>{timeAgo(report.created_at)}</p>
             </div>
-
-            <div className={styles.content}>
-                <p>{report.content}</p>
-            </div>
-
-            <div className={styles.footer}>
-                <p className="little-body">Created at {prettifyDate(report.created_at)}</p>
-            <p className="little-body">{report.duration_minutes ? report.duration_minutes : "No"} minute(s) of duration</p>
+            
+            <div className={styles.individualReport}>
+                <ReportContent entry={report} inline={true}/>
             </div>
         </div>
     )

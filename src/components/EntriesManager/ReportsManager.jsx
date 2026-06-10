@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { getProfile } from '../services/profilesService';
+import { getProfile } from '../../services/profilesService';
 
 import styles from './ReportsManager.module.css';
 
-import ReportsManagerCard from '../components/ReportsManager/ReportsManagerCard';
-import { getEntriesByGoal } from '../services/entriesService';
+import ReportsManagerCard from './ReportsManagerCard';
+import { getEntriesByGoal } from '../../services/entriesService';
 
 export default function ReportsManager() {
     const [groupedEntries, setGroupedEntries] = useState([]);

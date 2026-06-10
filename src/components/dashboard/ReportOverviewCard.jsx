@@ -1,9 +1,10 @@
 import styles from './ReportOverviewCard.module.css'
-import { prettifyDate } from '../../utils/dateUtils'
+
+import ReportContent from '../ReportContent'
 
 export default function ReportOverviewCard({ user }) {
     return (
-        <div key={user.id} className={styles.card}>
+        <div className={styles.card}>
             <div className={styles.header}>
                 <h3>{user.user.username}</h3>
             </div>
@@ -15,10 +16,8 @@ export default function ReportOverviewCard({ user }) {
 
                         <div className={styles.reportGroup}>
                             {goal.reports.map(report => (
-                                <div className={styles.individualReport}>
-                                    <p key={report.id}>{">"} {report.content}</p>
-                                    <p className="little-body">Created at {prettifyDate(report.created_at)}</p>
-                                    <p className="little-body">{report.duration_minutes ?? "No"} minute(s) of duration</p>
+                                <div key={report.id} className={styles.individualReport}>
+                                    <ReportContent entry={report} inline={false}/>
                                 </div>
                             ))}
                         </div>
