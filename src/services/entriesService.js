@@ -136,13 +136,13 @@ export async function createEntry(entryData, userId) {
   const { data, error } = await supabase
     .from('report_entries')
     .insert([{ ...entryData, user_id: userId }])
-    .select()
+    .select();
 
   if (error) {
     console.error('Error creating report_entry:', error)
     throw error
-  }
-  return data
+  };
+  return data;
 }
 
 // Update entry for a specific user
