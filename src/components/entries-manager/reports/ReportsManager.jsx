@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { getProfile } from '../../services/profilesService';
+import { Link, Outlet } from 'react-router-dom';
+import { getProfile } from '../../../services/profilesService';
 
 import styles from './ReportsManager.module.css';
 
 import ReportsManagerCard from './ReportsManagerCard';
-import { getEntriesByGoal } from '../../services/entriesService';
+import { getEntriesByGoal } from '../../../services/entriesService';
 
 export default function ReportsManager() {
     const [groupedEntries, setGroupedEntries] = useState([]);
@@ -35,7 +36,9 @@ export default function ReportsManager() {
     return (
         <div>
             <h1>{profile?.username}'s Reports Manager</h1>
-            <button className={styles.addEntry}>Add Entry</button>
+            <Link className={styles.addEntry} to="/entries-manager/reports/add">Add Entry</Link>
+
+            <Outlet />
 
             <div className={styles.carousel}>
                 {groupedEntries.map(entryGroup => (

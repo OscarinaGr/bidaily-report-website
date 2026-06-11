@@ -1,0 +1,25 @@
+.entriesSelectorContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.entriesSelector {
+    background-color: var(--accent);
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--border);
+    border-radius: 1rem;
+    
+    padding: 1rem;
+    margin: 1rem;
+
+    text-decoration: none;
+    color: var(--text);
+    font-family: var(--sans);
+}
+
+.entriesSelector:active {
+    background-color: var(--button-pressed);
+}

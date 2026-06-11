@@ -60,6 +60,30 @@ p, button {
   color: var(--text);
 }
 
+button {
+  background-color: var(--accent);
+  border-style: solid;
+  border-radius: 1rem;
+  border-width: 2px;
+  border-color: var(--border);
+}
+
+button:active {
+  background-color: var(--button-pressed);
+}
+
+a {
+  font-family: var(--sans);
+  text-decoration: none;
+  color: var(--text);
+
+  background-color: var(--accent);
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 1rem;
+  border-color: var(--border);
+}
+
 code,
 .counter {
   font-family: var(--mono);

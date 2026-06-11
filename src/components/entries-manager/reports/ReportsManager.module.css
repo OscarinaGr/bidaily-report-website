@@ -14,13 +14,18 @@
 }
 
 .addEntry {
-    font-size: 1.2rem;
-    font-family: var(--sans);
+  display: block;
+  margin: 0 auto;
 
-    background-color: var(--accent);
-    padding: 1rem;
-    border-radius: 1rem;
-    width: 80%;
+  font-size: 1.2rem;
+  font-family: var(--sans);
+
+  background-color: var(--accent);
+  padding: 1rem;
+
+  border-radius: 1rem;
+  border-color: var(--border);
+  width: 80%;
 }
 
 .addEntry:active {
