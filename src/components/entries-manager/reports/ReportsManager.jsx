@@ -1,50 +1,51 @@
 import { useState, useEffect } from 'react';
 import { Link, Outlet } from 'react-router-dom';
-import { getProfile } from '../../../services/profilesService';
 
 import styles from './ReportsManager.module.css';
-
 import ReportsManagerCard from './ReportsManagerCard';
 import { getEntriesByGoal } from '../../../services/entriesService';
+import { useProfile } from '../../../hooks/useProfile';
 
 export default function ReportsManager() {
     const [groupedEntries, setGroupedEntries] = useState([]);
-    const [profile, setProfile] = useState(null);
+
+    const { profile, loading, error } = useProfile();
+
+    async function load(userId) {
+        if (!userId) return;
+
+        const data = await getEntriesByGoal(userId);
+        setGroupedEntries(data);
+    }
 
     useEffect(() => {
-        async function loadProfile() {
-            setProfile(await getProfile());
+        if (profile?.id) {
+            load(profile.id);
         }
+    }, [profile]);
 
-        loadProfile();
-    }, [])
+    if (loading) return <p>Loading profile...</p>;
+    if (error) return <p>Failed to load profile.</p>;
 
-    useEffect(() => {
-        if(!profile) {
-            return
-        }
-
-        async function loadEntries() {
-            const data = await getEntriesByGoal(profile?.id)
-
-            setGroupedEntries(data);
-        }
-        
-        loadEntries();
-    }, [profile])
-    
     return (
         <div>
             <h1>{profile?.username}'s Reports Manager</h1>
-            <Link className={styles.addEntry} to="/entries-manager/reports/add">Add Entry</Link>
+
+            <Link className={styles.addEntry} to="/entries-manager/reports/add">
+                Add Entry
+            </Link>
 
             <Outlet />
 
             <div className={styles.carousel}>
                 {groupedEntries.map(entryGroup => (
-                    <ReportsManagerCard key={entryGroup.goal_id} entryGroup={entryGroup} />
+                    <ReportsManagerCard
+                        key={entryGroup.goal_id}
+                        entryGroup={entryGroup}
+                        onRefresh={() => load(profile.id)}
+                    />
                 ))}
             </div>
         </div>
-    )
+    );
 }

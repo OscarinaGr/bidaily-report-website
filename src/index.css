@@ -7,6 +7,7 @@
   --button-pressed: #b88888;
   /* --accent: #8885a2; */
   --border: rgba(0, 0, 0, 0.08);
+  --shadow: rgba(0, 0, 0, 0.15);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;

@@ -17,6 +17,7 @@ export function getReports() {
       profiles(username),
       goals(name)
     `)
+    .order('created_at', { ascending: false });
 }
 
 export async function getLastCompletedPeriodReportsByUser() {
@@ -101,6 +102,7 @@ export async function getEntries(userId) {
       goals(name)
     `)
     .eq('user_id', userId)
+    .order('created_at', { ascending: false })
 
   if (error) {
     console.error('Error fetching report_entries:', error)
@@ -131,6 +133,25 @@ export async function getEntriesByGoal(userId) {
   return Object.values(grouped);
 }
 
+export async function getEntryById(id) {
+  const { data, error} = await supabase
+  .from('report_entries')
+  .select(`
+    *,
+    profiles(username),
+    goals(name)
+  `)
+  .eq('id', id)
+  .single();
+
+  if (error) {
+    console.error('Error getEntryById: ', error);
+    throw error;
+  }
+
+  return data;
+}
+
 // Create entry for a specific user
 export async function createEntry(entryData, userId) {
   const { data, error } = await supabase
@@ -146,7 +167,7 @@ export async function createEntry(entryData, userId) {
 }
 
 // Update entry for a specific user
-export async function updateEntry(entryId, entryData, userId) {
+export async function updateEntry( entryId, entryData, userId ) {
   const { data, error } = await supabase
     .from('report_entries')
     .update(entryData)
