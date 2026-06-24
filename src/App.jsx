@@ -10,11 +10,15 @@ import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 
 import EntriesManager from './pages/EntriesManager.jsx'
+
 import ReportsManager from './components/entries-manager/reports/ReportsManager.jsx';
 import AddReport from './components/entries-manager/reports/AddReport.jsx';
 import EditReport from './components/entries-manager/reports/EditReport.jsx';
 
 import GoalsManager from './components/entries-manager/goals/GoalsManager.jsx';
+import AddGoal from './components/entries-manager/goals/AddGoal.jsx'
+import EditGoal from './components/entries-manager/goals/EditGoal.jsx'
+
 
 import Calendar from './pages/Calendar.jsx'
 import Socials from './pages/Socials.jsx'
@@ -61,12 +65,19 @@ function App() {
       </div>
       <Routes>
         <Route path="/" element={<Dashboard />} />
+        
         <Route path="entries-manager/*" element={<EntriesManager />}>
+
           <Route path="reports" element={<ReportsManager />} />
           <Route path="reports/add" element={<AddReport />} />
           <Route path="reports/edit/:id" element={<EditReport />} />
+
           <Route path="goals" element={<GoalsManager />} />
+          <Route path="goals/add" element={<AddGoal />} />
+          <Route path="goals/edit/:id" element={<EditGoal />} />
+
         </Route>
+
         <Route path="calendar/*" element={<Calendar />} />
         <Route path="socials/*" element={<Socials />} />
         <Route path="profile/*" element={<Profile />} />

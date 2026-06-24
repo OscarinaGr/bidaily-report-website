@@ -26,19 +26,21 @@ export default function GoalsManagerCard({ goal, onRefresh }) {
     }
 
     return (
-        <div className={styles.card}>
-            <div className={styles.header}>
-                <h3>{goal.name}</h3>
+        <div className={styles.wrapper}>
+            <div className={styles.card}>
+                <div className={styles.header}>
+                    <h3>{goal.name}</h3>
 
-                <button
-                    type="button"
-                    className={styles.menuBtn}
-                    onClick={() => setOpen(prev => !prev)}
-                >
-                    <MoreVertical />
-                </button>
-
-                {open && (
+                    <button
+                        type="button"
+                        className={styles.menuBtn}
+                        onClick={() => setOpen(prev => !prev)}
+                    >
+                        <MoreVertical />
+                    </button>
+                </div>
+            </div>
+            {open && (
                     <div className={styles.menu}>
                         <button
                             onClick={() => {
@@ -54,7 +56,6 @@ export default function GoalsManagerCard({ goal, onRefresh }) {
                         </button>
                     </div>
                 )}
-            </div>
         </div>
     );
 }

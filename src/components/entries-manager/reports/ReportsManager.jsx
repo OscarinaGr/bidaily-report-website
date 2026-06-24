@@ -24,7 +24,7 @@ export default function ReportsManager() {
         }
     }, [profile]);
 
-    if (loading) return <p>Loading profile...</p>;
+    if (loading) return <p>Loading...</p>;
     if (error) return <p>Failed to load profile.</p>;
 
     return (

@@ -1,0 +1,41 @@
+import supabase from "./supabaseClient";
+import errorStringing from "../utils/errorUtils";
+
+export function query(table) {
+  const builder = supabase.from(table);
+
+  return {
+    select: (columns = "*") => {
+      const q = builder
+        .select(columns)
+        .is("deleted_at", null);
+
+      return wrap(q);
+    },
+    insert: (data) => wrap(builder.insert(data)),
+    update: (data) => wrap(builder.update(data)),
+    delete: () => wrap(builder.delete()),
+  };
+}
+
+function wrap(q) {
+  return {
+    eq: (col, val) => wrap(q.eq(col, val)),
+    is: (col, val) => wrap(q.is(col, val)),
+    order: (col, opt) => wrap(q.order(col, opt)),
+    limit: (n) => wrap(q.limit(n)),
+    select: (columns = "*") => wrap(q.select(columns)),
+    single: () => q.single(),
+    then: (res, rej) => q.then(res, rej),
+  };
+}
+
+// safer wrapper
+export async function safe(promise) {
+  const { data, error } = await promise;
+  if (error) {
+    errorStringing(error);
+    throw error;
+  }
+  return data;
+}

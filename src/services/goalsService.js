@@ -1,26 +1,57 @@
 import supabase from "../lib/supabaseClient";
-import errorStringing from "../utils/errorUtils";
+import { query, safe } from "../lib/supabaseQuery";
 
 export async function getGoalsByUser() {
-    const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-    const { data, error } = await supabase
-    .from('goals')
-    .select('*')
-    .eq('user_id', user.id);
+  return safe(
+    query("goals")
+      .select("*")
+      .eq("user_id", user.id)
+  );
+}
 
-    if (error) errorStringing(error);
+export async function getGoalById(id) {
+  return safe(
+    query("goals")
+      .select(`
+        *,
+        profiles(username)
+      `)
+      .eq("id", id)
+      .single()
+  );
+}
 
-    return data;
+// Create entry for a specific user
+export async function createGoal(goalData, userId) {
+  return safe(
+    query("goals")
+      .insert([{ ...goalData, user_id: userId }])
+      .select()
+  );
+}
+
+export async function updateGoal(goalId, goalData, userId) {
+  return safe(
+    query("goals")
+       .update(goalData)
+       .eq("id", goalId)
+       .eq("user_id", userId)
+       .select()
+  )
 }
 
 export async function deleteGoal(goalId, userId) {
-    const { data, error } = await supabase
-        .from('goals')
-        .delete()
-        .eq('id', goalId)
-        .eq('user_id', userId);
-
-    if (error) throw error;
-    return data;
+  return safe(
+    query("goals")
+      .update({
+        deleted_at: new Date().toISOString(),
+      })
+      .eq("id", goalId)
+      .eq("user_id", userId)
+      .select()
+  );
 }

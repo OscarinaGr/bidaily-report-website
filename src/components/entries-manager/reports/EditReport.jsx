@@ -41,7 +41,7 @@ export default function EditReport() {
 
     return(
         <div>
-            <p>EditReport would be here; {id}</p>
+            <h1>Edit Report</h1>
             <ReportForm
                 initialValues={{
                     content: entry.content,
