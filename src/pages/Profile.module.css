@@ -1,0 +1,36 @@
+.profileForm {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.profileForm button {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    width: 80%;
+}
+
+.profileForm input, .profileForm textarea {
+    width: 80%;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    margin: 0.5rem;
+}
+
+header {
+    /* border-color: var(--border);
+    border-style: none none solid none;
+    border-width: 2px; */
+}
+
+header p {
+    margin: 1rem;
+}
+
+header button {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    width: 80%;
+}

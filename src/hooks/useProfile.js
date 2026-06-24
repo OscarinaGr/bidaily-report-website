@@ -6,21 +6,28 @@ export function useProfile() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        async function load() {
-            try {
-                setLoading(true);
-                const data = await getProfile();
-                setProfile(data);
-            } catch (err) {
-                setError(err);
-            } finally {
-                setLoading(false);
-            }
-        }
+    async function refetch() {
+        try {
+            setLoading(true);
+            setError(null);
 
-        load();
+            const data = await getProfile();
+            setProfile(data);
+        } catch (err) {
+            setError(err);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        refetch();
     }, []);
 
-    return { profile, loading, error };
+    return {
+        profile,
+        loading,
+        error,
+        refetch,
+    };
 }
