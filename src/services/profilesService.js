@@ -1,15 +1,24 @@
-import supabase from "../lib/supabaseClient";
+import { query, safe } from "../lib/supabaseQuery";
+import { getCurrentUser } from "./authService";
 
 export async function getProfile() {
-    const {
-        data: { user }
-    } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
-    const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single();
+  return safe(
+    query("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .single()
+  );
+}
 
-    return profile;
+export async function updateProfile(profileData) {
+  const user = await getCurrentUser();
+
+  return safe(
+    query("profiles")
+      .update(profileData)
+      .eq("id", user.id)
+      .single()
+  )
 }

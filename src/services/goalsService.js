@@ -1,10 +1,8 @@
-import supabase from "../lib/supabaseClient";
 import { query, safe } from "../lib/supabaseQuery";
+import { getCurrentUser } from "./authService";
 
 export async function getGoalsByUser() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return safe(
     query("goals")
