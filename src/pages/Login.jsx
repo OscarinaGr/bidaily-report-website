@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import supabase from '../lib/supabaseClient.js'
 import './Login.css'
 
 export default function Login() {
-  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('')
@@ -21,7 +19,7 @@ export default function Login() {
       if (error) {
         alert(error.message)
       } else {
-        navigate("/", { replace: true })
+        window.location.reload();
       }
     } finally {
       setLoading(false);
@@ -47,7 +45,7 @@ export default function Login() {
         setPassword('')
       }
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
