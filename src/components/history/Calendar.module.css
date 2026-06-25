@@ -1,0 +1,267 @@
+.mainPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wrapper {
+    width: 80%;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 1rem;
+}
+
+.cell {
+  min-height: 100px;
+  border: 1px solid #ccc;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+    animation: appear 0.3s ease backwards;
+    animation-delay: var(--delay);
+    position: relative;
+    isolation: isolate;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cell:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+}
+
+.selected {
+  background: linear-gradient(
+    135deg,
+    #dcddff,
+    #e3d7ff
+  );
+
+  font-weight: 800;
+
+  transform: translateY(-3px);
+
+  position: relative;
+
+  box-shadow:
+    0 8px 25px rgb(99 102 241 / 35%),
+    0 0 20px rgb(139 92 246 / 30%);
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
+    animation: 
+    pulse 1.5s infinite,
+    breathe 1.5s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgb(99 102 241 / 40%);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgb(99 102 241 / 70%);
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #6366f1;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.selected .ring {
+  opacity: 1;
+  animation: ring 1.5s infinite;
+}
+
+@keyframes ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(99 102 241 / 50%);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(99 102 241 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(99 102 241 / 0%);
+  }
+}
+
+.outsideMonth {
+  opacity: 0.5;
+}
+
+.cellHeader {
+    background-color: var(--accent);
+    padding: 0.5rem;
+    z-index: 20;
+}
+
+.selected .cellHeader {
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.prevAndNext {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    
+    border-style: solid;
+    border-color: var(--border);
+    border-radius: 2rem;
+    
+    padding: 0.5rem;
+    width: 50%;
+}
+.prevAndNext p {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.reportsPanel {
+    display: flex;
+    flex-direction: row;
+}
+
+
+
+
+
+
+
+
+
+.cell {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 300ms,
+    box-shadow 300ms;
+}
+
+/* Glass fragment 1 */
+.cell::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      rgb(255 255 255 / 0.5)
+    );
+
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+
+  transform:
+    translate(-16px, -8px)
+    rotate(-8deg);
+
+  transition:
+    transform 500ms
+    cubic-bezier(.2,.8,.2,1);
+}
+
+/* Glass fragment 2 */
+.cell::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      315deg,
+      var(--primary),
+      rgb(255 255 255 / 0.5)
+    );
+
+  clip-path: polygon(100% 0, 0 0, 0 100%);
+
+  transform:
+    translate(14px, 10px)
+    rotate(6deg);
+
+  transition:
+    transform 500ms
+    cubic-bezier(.2,.8,.2,1);
+}
+
+/* Hover: pieces reunite */
+.cell:hover::before,
+.cell:hover::after,
+.selected::before,
+.selected::after {
+  transform:
+    translate(0, 0)
+    rotate(0deg);
+}
+.cell::before,
+.cell::after {
+  z-index: -1;
+}
+
+.cell:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.25),
+    0 0 25px rgb(255 255 255 / 0.08);
+}

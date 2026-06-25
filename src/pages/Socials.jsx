@@ -1,3 +1,5 @@
 export default function Socials() {
-    return <p>SOCIALS would be here</p>
+    return <div>
+        SOCIALS would be here
+    </div>
 }

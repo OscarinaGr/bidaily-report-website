@@ -1,0 +1,141 @@
+
+/* ========= Shared shard styling ========= */
+
+.shard {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgb(0, 51, 255),
+      rgb(255 255 255 / 0.05)
+    );
+
+  pointer-events: none;
+
+  transition:
+    transform 700ms cubic-bezier(.16,1,.3,1),
+    opacity 700ms;
+}
+
+/* ========= Top-left shard ========= */
+
+.shard1 {
+  clip-path:
+    polygon(
+      0 0,
+      45% 0,
+      35% 35%,
+      0 65%
+    );
+
+  transform:
+    translate(-20px, -16px)
+    rotate(-12deg);
+}
+
+/* ========= Top-right shard ========= */
+
+.shard2 {
+  clip-path:
+    polygon(
+      55% 0,
+      100% 0,
+      100% 40%,
+      72% 32%
+    );
+
+  transform:
+    translate(24px, -14px)
+    rotate(10deg);
+}
+
+/* ========= Middle shard ========= */
+
+.shard3 {
+  clip-path:
+    polygon(
+      32% 30%,
+      70% 22%,
+      80% 58%,
+      42% 66%
+    );
+
+  transform:
+    translate(18px, 10px)
+    rotate(8deg);
+}
+
+/* ========= Bottom-left shard ========= */
+
+.shard4 {
+  clip-path:
+    polygon(
+      0 70%,
+      34% 55%,
+      28% 100%,
+      0 100%
+    );
+
+  transform:
+    translate(-16px, 20px)
+    rotate(-14deg);
+}
+
+/* ========= Bottom-right shard ========= */
+
+.shard5 {
+  clip-path:
+    polygon(
+      55% 60%,
+      100% 42%,
+      100% 100%,
+      68% 100%
+    );
+
+  transform:
+    translate(22px, 18px)
+    rotate(16deg);
+}
+
+/* ========= Tiny floating shard ========= */
+
+.shard6 {
+  clip-path:
+    polygon(
+      45% 42%,
+      60% 36%,
+      66% 50%,
+      48% 58%
+    );
+
+  transform:
+    translate(-12px, 26px)
+    rotate(-22deg);
+
+  opacity: 0.7;
+}
+
+/* ========= Reassemble on hover ========= */
+
+.shardy {
+    background-color: var(--accent);
+    width: 100px;
+    height: 100px;
+}
+
+.shardy:hover .shard {
+  transform:
+    translate(0, 0)
+    rotate(0deg);
+
+  opacity: 1;
+}
+
+.shard1 { transition-delay: 0ms; }
+.shard2 { transition-delay: 30ms; }
+.shard3 { transition-delay: 60ms; }
+.shard4 { transition-delay: 90ms; }
+.shard5 { transition-delay: 120ms; }
+.shard6 { transition-delay: 150ms; }
