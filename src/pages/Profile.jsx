@@ -67,6 +67,7 @@ export default function Profile() {
 
     return (
         <div className={styles.profilePage}>
+            <h1>Profile</h1>
             <header className={styles.profileHeader}>
                 {/* <img
                 className="profile-avatar"
@@ -75,7 +76,7 @@ export default function Profile() {
                 /> */}
 
                 <div>
-                <h1>{profile.username}</h1>
+                <h2>{profile.username}</h2>
                 <p>Bio: {profile.bio}</p>
                 <p>Role: {profile.role}</p>
                 {/* <p>@carin</p>
