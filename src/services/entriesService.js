@@ -9,7 +9,7 @@ export function getReports() {
   return query("report_entries")
     .select(`
       *,
-      profiles(username),
+      profiles(id, username),
       goals(name)
     `)
     .order("created_at", { ascending: false });
