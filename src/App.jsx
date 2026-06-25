@@ -22,6 +22,7 @@ import EditGoal from './components/entries-manager/goals/EditGoal.jsx'
 
 import History from './pages/History.jsx'
 import Socials from './pages/Socials.jsx'
+import { Changelog } from './pages/Changelog.jsx'
 import Profile from './pages/Profile.jsx'
 
 function App() {
@@ -61,6 +62,7 @@ function App() {
         <Link className="navigation-link" to="/entries-manager">Entries Manager</Link>
         <Link className="navigation-link" to="/history">History</Link>
         <Link className="navigation-link" to="/socials">Socials</Link>
+        <Link className="navigation-link" to="/changelog">Changelog</Link>
         <Link className="navigation-link" to="/profile">Profile</Link>
       </div>
       <Routes>
@@ -80,6 +82,7 @@ function App() {
 
         <Route path="history/*" element={<History />} />
         <Route path="socials/*" element={<Socials />} />
+        <Route path="changelog/*" element={<Changelog />} />
         <Route path="profile/*" element={<Profile />} />
       </Routes>
     </BrowserRouter>
