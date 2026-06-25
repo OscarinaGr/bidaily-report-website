@@ -1,5 +1,5 @@
 import { useProfile } from "../hooks/useProfile";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import errorStringing from "../utils/errorUtils";
 import styles from "./Profile.module.css"
 import { updateProfile } from "../services/profilesService";
@@ -12,14 +12,13 @@ export default function Profile() {
         bio: "",
     });
 
-    useEffect(() => {
-        if (profile) {
-            setForm({
-                username: profile.username ?? "",
-                bio: profile.bio ?? "",
-            });
-        }
-    }, [profile]);
+    function startEditing() {
+        setForm({
+            username: profile.username ?? "",
+            bio: profile.bio ?? "",
+        });
+        setIsEditing(true);
+    }
 
     function handleChange(e) {
         const { name, value } = e.target;
@@ -83,7 +82,7 @@ export default function Profile() {
                 <p>Building Bidaily Report 🚀</p> */}
                 </div>
 
-                <button onClick={() => setIsEditing(true)}>Edit Profile</button>
+                <button onClick={startEditing}>Edit Profile</button>
             </header>
 
             {/* <section className={styles.profileStats}>
