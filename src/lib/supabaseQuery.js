@@ -26,6 +26,7 @@ function wrap(q) {
     limit: (n) => wrap(q.limit(n)),
     select: (columns = "*") => wrap(q.select(columns)),
     single: () => q.single(),
+    maybeSingle: () => q.maybeSingle(),
     then: (res, rej) => q.then(res, rej),
   };
 }

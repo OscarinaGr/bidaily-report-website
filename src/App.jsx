@@ -19,9 +19,12 @@ import GoalsManager from './components/entries-manager/goals/GoalsManager.jsx';
 import AddGoal from './components/entries-manager/goals/AddGoal.jsx'
 import EditGoal from './components/entries-manager/goals/EditGoal.jsx'
 
-
 import History from './pages/History.jsx'
-import Community from './pages/Community.jsx'
+
+import Group from './pages/Group.jsx'
+import { MakeGroup } from './components/group/MakeGroup.jsx'
+import { EditGroup } from './components/group/EditGroup.jsx'
+
 import { Changelog } from './pages/Changelog.jsx'
 import Profile from './pages/Profile.jsx'
 
@@ -61,7 +64,7 @@ function App() {
         <Link className="navigation-link" to="/">Dashboard</Link>
         <Link className="navigation-link" to="/entries-manager">Entries Manager</Link>
         <Link className="navigation-link" to="/history">History</Link>
-        <Link className="navigation-link" to="/community">Community</Link>
+        <Link className="navigation-link" to="/group">Group</Link>
         <Link className="navigation-link" to="/changelog">Changelog</Link>
         <Link className="navigation-link" to="/profile">Profile</Link>
       </div>
@@ -81,7 +84,10 @@ function App() {
         </Route>
 
         <Route path="history/*" element={<History />} />
-        <Route path="community/*" element={<Community />} />
+        <Route path="group/*" element={<Group />} />
+        <Route path="group/add" element={<MakeGroup />} />
+        <Route path="group/edit/:id" element={<EditGroup />} />
+
         <Route path="changelog/*" element={<Changelog />} />
         <Route path="profile/*" element={<Profile />} />
       </Routes>

@@ -32,7 +32,7 @@ export default function ReportsManager() {
             <h1>{profile?.username}'s Reports Manager</h1>
 
             <Link className={styles.addEntry} to="/entries-manager/reports/add">
-                Add Entry
+                Add Report
             </Link>
 
             <Outlet />
