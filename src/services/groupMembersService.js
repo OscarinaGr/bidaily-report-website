@@ -1,6 +1,6 @@
 import { query, safe } from "../lib/supabaseQuery";
 
-export async function getMembers(groupId) {
+export async function getMembersByGroup(groupId) {
     return await safe(
     query("group_members")
         .select(`

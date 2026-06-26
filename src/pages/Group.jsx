@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import styles from "./Group.module.css"
 import { useCurrentUser } from "../hooks/useCurrentUser"
 import { useGroupByUser } from "../hooks/useGroupByUser"
+
 import errorStringing from "../utils/errorUtils";
 
 export default function Group() {
@@ -13,8 +14,15 @@ export default function Group() {
 
     return <div>
         {group? (
-            <div>
-                <h1>{group.name}</h1>
+            <div className={styles.groupCard}>
+                <div className={styles.header}>
+                    <h1>{group.name}</h1>
+                    <p>{group.description}</p>
+                </div>
+
+                <div className={styles.members}>
+                    <p></p>
+                </div>
             </div>
         ) : (
         <div>
