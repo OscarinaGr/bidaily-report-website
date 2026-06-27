@@ -37,6 +37,11 @@ export default function Group() {
         navigate("/group", { replace: true });
         }
     },
+
+    onError: (err) => {
+        console.log(err);
+        alert(errorStringing(err));
+    },
     });
 
     const deleteGroupMutation = useMutation({
@@ -56,6 +61,11 @@ export default function Group() {
         });
 
         navigate("/group", { replace: true });
+    },
+
+    onError: (err) => {
+        console.log(err);
+        alert(errorStringing(err));
     },
     });
 
@@ -177,8 +187,9 @@ export default function Group() {
             <Link className={styles.makeGroup} to="/group/add">
                 Make A Group
             </Link>
-            <p>or... wait for your friend who's an owner of a group to add you onto the group!</p>
-            <p>No join requests and such for now, sorry, XD - Dev</p>
+            <p>Wait for a friend to invite you, or enjoy the app solo for now!</p>
+            <p>No join requests yet, sorry! XD</p>
+            <p>Best experienced with accountability groups. 😉</p>
         </div>)}
     </div>
 }
