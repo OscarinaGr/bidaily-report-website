@@ -29,6 +29,8 @@ export function ChangelogCard({ cl }) {
                     ))}
                 </ul>
             </div>
+            <p>Developed by Oscarina</p>
+            <div className="divider"></div>
         </div>
     )
 }

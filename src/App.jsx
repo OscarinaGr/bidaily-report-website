@@ -19,11 +19,17 @@ import GoalsManager from './components/entries-manager/goals/GoalsManager.jsx';
 import AddGoal from './components/entries-manager/goals/AddGoal.jsx'
 import EditGoal from './components/entries-manager/goals/EditGoal.jsx'
 
-
 import History from './pages/History.jsx'
-import Socials from './pages/Socials.jsx'
+
+import Group from './pages/Group.jsx'
+import { MakeGroup } from './components/group/MakeGroup.jsx'
+import { EditGroup } from './components/group/EditGroup.jsx'
+import { AddMember } from './components/group/AddMember.jsx'
+
 import { Changelog } from './pages/Changelog.jsx'
 import Profile from './pages/Profile.jsx'
+
+import { Analytics } from "@vercel/analytics/react"
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -56,36 +62,44 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
-      <div className="navigation-bar">
-        <Link className="navigation-link" to="/">Dashboard</Link>
-        <Link className="navigation-link" to="/entries-manager">Entries Manager</Link>
-        <Link className="navigation-link" to="/history">History</Link>
-        <Link className="navigation-link" to="/socials">Socials</Link>
-        <Link className="navigation-link" to="/changelog">Changelog</Link>
-        <Link className="navigation-link" to="/profile">Profile</Link>
-      </div>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        
-        <Route path="entries-manager/*" element={<EntriesManager />}>
+    <>
+    <p>© 2026 Oscarina G</p>
+      <BrowserRouter>
+        <div className="navigation-bar">
+          <Link className="navigation-link" to="/">Dashboard</Link>
+          <Link className="navigation-link" to="/entries-manager">Entries Manager</Link>
+          <Link className="navigation-link" to="/history">History</Link>
+          <Link className="navigation-link" to="/group">Group</Link>
+          <Link className="navigation-link" to="/changelog">Changelog</Link>
+          <Link className="navigation-link" to="/profile">Profile</Link>
+        </div>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          
+          <Route path="entries-manager/*" element={<EntriesManager />}>
 
-          <Route path="reports" element={<ReportsManager />} />
-          <Route path="reports/add" element={<AddReport />} />
-          <Route path="reports/edit/:id" element={<EditReport />} />
+            <Route path="reports" element={<ReportsManager />} />
+            <Route path="reports/add" element={<AddReport />} />
+            <Route path="reports/edit/:id" element={<EditReport />} />
 
-          <Route path="goals" element={<GoalsManager />} />
-          <Route path="goals/add" element={<AddGoal />} />
-          <Route path="goals/edit/:id" element={<EditGoal />} />
+            <Route path="goals" element={<GoalsManager />} />
+            <Route path="goals/add" element={<AddGoal />} />
+            <Route path="goals/edit/:id" element={<EditGoal />} />
 
-        </Route>
+          </Route>
 
-        <Route path="history/*" element={<History />} />
-        <Route path="socials/*" element={<Socials />} />
-        <Route path="changelog/*" element={<Changelog />} />
-        <Route path="profile/*" element={<Profile />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="history/*" element={<History />} />
+          <Route path="group/*" element={<Group />} />
+          <Route path="group/add" element={<MakeGroup />} />
+          <Route path="group/edit/:id" element={<EditGroup />} />
+          <Route path="group/add-member" element={<AddMember />} />
+
+          <Route path="changelog/*" element={<Changelog />} />
+          <Route path="profile/*" element={<Profile />} />
+        </Routes>
+      </BrowserRouter>
+      <Analytics />
+    </>
   )
 }
 

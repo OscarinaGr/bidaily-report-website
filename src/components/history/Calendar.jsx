@@ -6,10 +6,22 @@ import { useLatestReports } from "../../hooks/useLatestReports";
 import { getDateString } from "../../utils/dateUtils";
 import ReportOverviewCard from "../dashboard/ReportOverviewCard";
 import { groupReportsForOverview } from "../../utils/reportUtils";
+import { Loading } from "../common/Loading";
+import { ErrorMessage } from "../common/ErrorMessage";
 
 export function Calendar() {
-    const reports = useLatestReports(1000);
+    const {
+        data: reports = [],
+        isLoading,
+        error,
+    } = useLatestReports(1000);
+
     const [currentDate, setCurrentDate] = useState(new Date());
+
+    if (isLoading) return <Loading />;
+    if (error) return <ErrorMessage error={error} />;
+
+    // rest of component...
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
