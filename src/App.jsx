@@ -63,6 +63,7 @@ function App() {
 
   return (
     <>
+    <p>© 2026 Oscarina G</p>
       <BrowserRouter>
         <div className="navigation-bar">
           <Link className="navigation-link" to="/">Dashboard</Link>

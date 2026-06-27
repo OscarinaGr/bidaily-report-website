@@ -31,7 +31,7 @@ export default function EditReport() {
     async function loadEntry() {
       try {
         setLoadingEntry(true);
-        const data = await getEntryById(id);
+        const data = await getEntryById(id, user.id);
 
         if (!ignore) setEntry(data);
       } catch (err) {
