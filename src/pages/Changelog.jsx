@@ -4,7 +4,7 @@ import { ChangelogCard } from "./ChangelogCard"
 export function Changelog() {
     return (
         <div>
-            {changelog.map((cl) => (<ChangelogCard cl={cl} />))}
+            {changelog.map((cl) => (<ChangelogCard key={cl.version} cl={cl} />))}
         </div>
     )
 }

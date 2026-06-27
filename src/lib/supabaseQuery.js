@@ -21,6 +21,7 @@ export function query(table) {
 function wrap(q) {
   return {
     eq: (col, val) => wrap(q.eq(col, val)),
+    in: (col, values) => wrap(q.in(col, values)),
     is: (col, val) => wrap(q.is(col, val)),
     order: (col, opt) => wrap(q.order(col, opt)),
     limit: (n) => wrap(q.limit(n)),
@@ -28,6 +29,10 @@ function wrap(q) {
     single: () => q.single(),
     maybeSingle: () => q.maybeSingle(),
     then: (res, rej) => q.then(res, rej),
+    neq: (col, val) => wrap(q.neq(col, val)),
+    or: (filters) => wrap(q.or(filters)),
+    contains: (col, val) => wrap(q.contains(col, val)),
+    ilike: (col, val) => wrap(q.ilike(col, val)),
   };
 }
 

@@ -1,33 +1,38 @@
-import { useState } from 'react'
-import { useEffect } from 'react'
+import { useQuery } from "@tanstack/react-query";
+import { useCurrentUser } from "../../hooks/useCurrentUser";
+import { getLastCompletedPeriodReportsByUser } from "../../services/entriesService.js";
 
-import { getLastCompletedPeriodReportsByUser } from '../../services/entriesService.js'
+import styles from "./ReportOverview.module.css";
+import ReportOverviewCard from "./ReportOverviewCard.jsx";
 
-import styles from './ReportOverview.module.css'
-import ReportOverviewCard from './ReportOverviewCard.jsx'
+import { Loading } from "../common/Loading.jsx";
+import { ErrorMessage } from "../common/ErrorMessage.jsx";
 
 export default function ReportOverview() {
-    const [users, setUsers] = useState([]);
-    const [periodLabel, setPeriodLabel] = useState("");
+  const { data: user } = useCurrentUser();
 
-    useEffect(() => {
-        async function loadUsers() {
-            const { periodLabel, data } = await getLastCompletedPeriodReportsByUser();
-            setUsers(data);
-            setPeriodLabel(periodLabel);
-        }
+  const {
+    data,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["reportOverview", user?.id],
+    queryFn: () => getLastCompletedPeriodReportsByUser(user.id),
+    enabled: !!user?.id,
+  });
 
-        loadUsers();
-    }, [])
-    
-    return (
-        <div>
-            <h2>{periodLabel}</h2>
-            <div className={styles.carousel}>
-                {users.map(user => (
-                    <ReportOverviewCard key={user.id} user={user} />
-                ))}
-            </div>
-        </div>
-    );
+  if (isLoading) return <Loading />;
+  if (error) return <ErrorMessage error={error} />;
+
+  return (
+    <div>
+      <h2>{data?.periodLabel}</h2>
+
+      <div className={styles.carousel}>
+        {data?.data?.map((user) => (
+          <ReportOverviewCard key={user.id} user={user} />
+        ))}
+      </div>
+    </div>
+  );
 }

@@ -5,37 +5,47 @@ import { createGroup } from "../../services/groupsService";
 import { addMember } from "../../services/groupMembersService";
 
 export function MakeGroup() {
-    const user = useCurrentUser();
-    const navigate = useNavigate();
+  const { data: user } = useCurrentUser();
+  const navigate = useNavigate();
 
-    async function handleSubmit(form) {
-        if (!user) return;
+  async function handleSubmit(form) {
+    if (!user?.id) return;
 
-        const group = await createGroup({
-            name: form.name,
-            description: form.description,
-            visibility: form.visibility
-        }, user.id);
+    const created = await createGroup(
+      {
+        name: form.name,
+        description: form.description,
+        visibility: form.visibility,
+      },
+      user.id
+    );
 
-        await addMember(group.id, user.id, "owner");
+    const group = Array.isArray(created)
+      ? created[0]
+      : created;
 
-        navigate("/group", { replace: true })
+    if (group?.id) {
+      await addMember(group.id, user.id, "owner");
     }
 
-    if (!user) return <p>Loading...</p>
+    navigate("/group", { replace: true });
+  }
 
-    return(
-        <div>
-            <h1>Make Group</h1>
-            <GroupForm
-                initialValues={{
-                    name: "",
-                    description: "",
-                    visibility: "private"
-                }}
-                onSubmit={handleSubmit}
-                submitLabel="Save"
-            />
-        </div>
-    )
+  if (!user) return <p>Loading...</p>;
+
+  return (
+    <div>
+      <h1>Make Group</h1>
+
+      <GroupForm
+        initialValues={{
+          name: "",
+          description: "",
+          visibility: "private",
+        }}
+        onSubmit={handleSubmit}
+        submitLabel="Save"
+      />
+    </div>
+  );
 }

@@ -29,6 +29,7 @@ export function ChangelogCard({ cl }) {
                     ))}
                 </ul>
             </div>
+            <div className="divider"></div>
         </div>
     )
 }
