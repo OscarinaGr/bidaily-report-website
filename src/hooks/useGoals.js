@@ -1,16 +1,14 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getGoalsByUser } from "../services/goalsService";
+import { useCurrentUser } from "./useCurrentUser";
 
 export function useGoals() {
-    const [goals, setGoals] = useState([]);
+  const { data: user } = useCurrentUser();
+  const userId = user?.id;
 
-    useEffect(() => {
-        async function loadGoals() {
-            setGoals(await getGoalsByUser());
-        }
-
-        loadGoals();
-    }, []);
-
-    return goals;
+  return useQuery({
+    queryKey: ["goals", userId],
+    queryFn: () => getGoalsByUser(userId),
+    enabled: !!userId,
+  });
 }

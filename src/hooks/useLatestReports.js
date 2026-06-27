@@ -1,15 +1,13 @@
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getLatestReports } from "../services/entriesService";
+import { useCurrentUser } from "./useCurrentUser";
 
 export function useLatestReports(limit = 20) {
-  const [reports, setReports] = useState([]);
+  const { data: user } = useCurrentUser();
 
-  useEffect(() => {
-    (async () => {
-      const data = await getLatestReports(limit);
-      setReports(data || []);
-    })();
-  }, [limit]);
-
-  return reports;
+  return useQuery({
+    queryKey: ["latestReports", user?.id, limit],
+    queryFn: () => getLatestReports(user.id, limit),
+    enabled: Boolean(user?.id),
+  });
 }

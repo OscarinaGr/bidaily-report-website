@@ -1,16 +1,12 @@
-import { useEffect, useState } from "react";
-import supabase from "../lib/supabaseClient";
+// hooks/useCurrentUser.js
+import { useQuery } from "@tanstack/react-query";
+import { getCurrentUser } from "../services/authService";
 
 export function useCurrentUser() {
-    const [user, setUser] = useState(null);
-
-    useEffect(() => {
-        async function loadUser() {
-            const { data: { user } } = await supabase.auth.getUser();
-            setUser(user);
-        }
-        loadUser();
-    }, []);
-
-    return user;
+  return useQuery({
+    queryKey: ["currentUser"],
+    queryFn: getCurrentUser,
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
 }

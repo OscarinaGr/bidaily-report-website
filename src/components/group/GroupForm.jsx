@@ -1,8 +1,12 @@
-import styles from "./GroupForm.module.css"
-import { useState } from "react";
+import styles from "./GroupForm.module.css";
+import { useEffect, useState } from "react";
 
 export function GroupForm({ initialValues, onSubmit, submitLabel = "Save" }) {
     const [form, setForm] = useState(initialValues);
+
+    useEffect(() => {
+        setForm(initialValues);
+    }, [initialValues]);
     
     async function handleSubmit(e) {
         e.preventDefault();

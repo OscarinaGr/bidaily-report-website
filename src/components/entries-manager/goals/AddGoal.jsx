@@ -1,38 +1,41 @@
 import { useNavigate } from "react-router-dom";
-import { useCurrentUser } from "../../../hooks/useCurrentUser"
+import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import { createGoal } from "../../../services/goalsService";
+import { Loading } from "../../common/Loading";
+import { ErrorMessage } from "../../common/ErrorMessage";
 import GoalForm from "./GoalForm";
 
 export default function AddGoal() {
-    const user = useCurrentUser();
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    async function handleSubmit(form) {
-        if (!user) return;
+  const {
+    data: user,
+    isLoading,
+    error,
+  } = useCurrentUser();
 
-        await createGoal(
-            {
-                name: form.name
-            },
-            user.id
-        )
+  if (isLoading) return <Loading />;
+  if (error) return <ErrorMessage />;
+  if (!user) return <p>No user</p>;
 
-        navigate("/entries-manager/goals", { replace: true });
-    }
+  async function handleSubmit(form) {
+    await createGoal(
+      { name: form.name },
+      user.id
+    );
 
-    if (!user) return null;
+    navigate("/entries-manager/goals", { replace: true });
+  }
 
-    return (
-        <div>
-            <h1>Add Goal</h1>
-        
-            <GoalForm
-                initialValues={{
-                    name: ""
-                }}
-                onSubmit={handleSubmit}
-                submitLabel="Save"
-            />
-        </div>
-    )
+  return (
+    <div>
+      <h1>Add Goal</h1>
+
+      <GoalForm
+        initialValues={{ name: "" }}
+        onSubmit={handleSubmit}
+        submitLabel="Save"
+      />
+    </div>
+  );
 }

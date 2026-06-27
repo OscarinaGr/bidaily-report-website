@@ -1,6 +1,13 @@
 import { query, safe } from "../lib/supabaseQuery";
 import { getCurrentUser } from "./authService";
 
+export async function getUsers() {
+  return safe(
+    query("profiles")
+      .select ("*")
+  )
+}
+
 export async function getProfile() {
   const user = await getCurrentUser();
 

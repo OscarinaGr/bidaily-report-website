@@ -24,6 +24,7 @@ import History from './pages/History.jsx'
 import Group from './pages/Group.jsx'
 import { MakeGroup } from './components/group/MakeGroup.jsx'
 import { EditGroup } from './components/group/EditGroup.jsx'
+import { AddMember } from './components/group/AddMember.jsx'
 
 import { Changelog } from './pages/Changelog.jsx'
 import Profile from './pages/Profile.jsx'
@@ -87,6 +88,7 @@ function App() {
         <Route path="group/*" element={<Group />} />
         <Route path="group/add" element={<MakeGroup />} />
         <Route path="group/edit/:id" element={<EditGroup />} />
+        <Route path="group/add-member" element={<AddMember />} />
 
         <Route path="changelog/*" element={<Changelog />} />
         <Route path="profile/*" element={<Profile />} />

@@ -1,22 +1,80 @@
 import { getPeriodKey, getPeriodLabel } from '../utils/dateUtils.js'
 import { query, safe } from "../lib/supabaseQuery.js";
+import { getVisibleUserIds } from './reportVisibilityService.js';
 
 // GROUP REPORT ENTRIES SERVICES
 // ===========================================================
 
 // Get all reports
-export function getReports() {
-  return query("report_entries")
-    .select(`
-      *,
-      profiles(id, username),
-      goals(name)
-    `)
-    .order("created_at", { ascending: false });
+// export function getReports() {
+//   return query("report_entries")
+//     .select(`
+//       *,
+//       profiles(id, username),
+//       goals(name)
+//     `)
+//     .order("created_at", { ascending: false });
+// }
+
+export async function getReports(userId) {
+  const visibleIds = await getVisibleUserIds(userId);
+
+  return safe(
+    query("report_entries")
+      .select(`
+        *,
+        profiles(id, username),
+        goals(name)
+      `)
+      .in("user_id", visibleIds)
+      .order("created_at", { ascending: false })
+  );
 }
 
-export async function getLastCompletedPeriodReportsByUser() {
-  const reports = await safe(getReports());
+// export async function getLastCompletedPeriodReportsByUser() {
+//   const reports = await safe(getReports());
+
+//   const lastPeriod = getPeriodKey(new Date()) - 1;
+
+//   const grouped = {};
+
+//   for (const report of reports) {
+//     const reportPeriod = getPeriodKey(report.created_at);
+
+//     if (reportPeriod !== lastPeriod) continue;
+
+//     if (!grouped[report.user_id]) {
+//       grouped[report.user_id] = {
+//         id: report.user_id,
+//         user: report.profiles,
+//         goals: {}
+//       };
+//     }
+
+//     const goalId = report.goal_id;
+
+//     if (!grouped[report.user_id].goals[goalId]) {
+//       grouped[report.user_id].goals[goalId] = {
+//         goalId,
+//         goal: report.goals,
+//         reports: []
+//       };
+//     }
+
+//     grouped[report.user_id].goals[goalId].reports.push(report);
+//   }
+
+//   return {
+//     periodLabel: getPeriodLabel(lastPeriod),
+//     data: Object.values(grouped).map(user => ({
+//       ...user,
+//       goals: Object.values(user.goals)
+//     }))
+//   };
+// }
+
+export async function getLastCompletedPeriodReportsByUser(userId) {
+  const reports = await getReports(userId);
 
   const lastPeriod = getPeriodKey(new Date()) - 1;
 
@@ -31,7 +89,7 @@ export async function getLastCompletedPeriodReportsByUser() {
       grouped[report.user_id] = {
         id: report.user_id,
         user: report.profiles,
-        goals: {}
+        goals: {},
       };
     }
 
@@ -41,7 +99,7 @@ export async function getLastCompletedPeriodReportsByUser() {
       grouped[report.user_id].goals[goalId] = {
         goalId,
         goal: report.goals,
-        reports: []
+        reports: [],
       };
     }
 
@@ -52,18 +110,34 @@ export async function getLastCompletedPeriodReportsByUser() {
     periodLabel: getPeriodLabel(lastPeriod),
     data: Object.values(grouped).map(user => ({
       ...user,
-      goals: Object.values(user.goals)
-    }))
+      goals: Object.values(user.goals),
+    })),
   };
 }
 
 // Used for Report Feed
-export async function getLatestReports(limit = 20) {
-  const data = await safe(
-    getReports().limit(limit)
-  );
+// export async function getLatestReports(limit = 20) {
+//   const data = await safe(
+//     getReports().limit(limit)
+//   );
 
-  return data;
+//   return data;
+// }
+
+export async function getLatestReports(userId, limit = 20) {
+  const visibleIds = await getVisibleUserIds(userId);
+
+  return safe(
+    query("report_entries")
+      .select(`
+        *,
+        profiles(id, username),
+        goals(name)
+      `)
+      .in("user_id", visibleIds)
+      .order("created_at", { ascending: false })
+      .limit(limit)
+  );
 }
 
 // PERSONAL REPORT ENTRIES SERVICES
@@ -105,7 +179,9 @@ export async function getEntriesByGoal(userId) {
   return Object.values(grouped);
 }
 
-export async function getEntryById(id) {
+export async function getEntryById(id, currentUserId) {
+  const visibleIds = await getVisibleUserIds(currentUserId);
+
   return safe(
     query("report_entries")
       .select(`
@@ -114,6 +190,7 @@ export async function getEntryById(id) {
         goals(name)
       `)
       .eq("id", id)
+      .in("user_id", visibleIds)
       .single()
   );
 }

@@ -1,0 +1,31 @@
+.members {
+    margin-top: 1rem;
+}
+
+ul, li {
+    list-style-type: initial;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.makeGroup {
+    margin: 1rem;
+}
+
+.ownerOnly {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.noGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.noGroup p {
+    margin: 1rem;
+}
