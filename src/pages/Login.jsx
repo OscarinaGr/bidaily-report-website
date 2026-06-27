@@ -1,58 +1,78 @@
-import { useState } from 'react'
-import supabase from '../lib/supabaseClient.js'
-import './Login.css'
+import { useState } from "react";
+import supabase from "../lib/supabaseClient.js";
+import "./Login.css";
 
 export default function Login() {
-
   const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const canSubmit =
+    !loading &&
+    email.trim() !== "" &&
+    password.trim() !== "";
 
   async function handleLogin() {
+    if (!canSubmit) return;
+
     try {
       setLoading(true);
+
       const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      })
+        email: email.trim(),
+        password,
+      });
 
       if (error) {
-        alert(error.message)
-      } else {
-        window.location.reload();
+        alert(error.message);
+        return;
       }
+
+      window.location.reload();
+    } catch (err) {
+      alert(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
   }
 
   async function handleRegister() {
+    if (!canSubmit) return;
+
     try {
       setLoading(true);
+
       const { error } = await supabase.auth.signUp({
-        email,
-        password
-      })
+        email: email.trim(),
+        password,
+      });
 
       if (error) {
-        alert(error.message)
-      } else {
-        alert(
-          'Register successful!\n\nYou can now login with the same credentials!\n\n- love from dev ❤️'
-          // 'Register successful!\n\nPlease check your email for confirmation and click it. After that, you can login with the same credentials!\n\n- love from dev ❤️'
-        )
-        setEmail('')
-        setPassword('')
+        alert(error.message);
+        return;
       }
+
+      alert(
+        "Register successful!\n\nYou can now login with the same credentials!\n\n- love from dev ❤️"
+      );
+
+      setEmail("");
+      setPassword("");
+    } catch (err) {
+      alert(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
   }
 
-  if(loading) return <p>Loading...</p>
+  function handleKeyDown(e) {
+    if (e.key === "Enter") {
+      handleLogin();
+    }
+  }
 
   return (
-    <div className='page-div'>
+    <div className="page-div">
       <h1>Login</h1>
 
       <input
@@ -60,25 +80,38 @@ export default function Login() {
         type="email"
         placeholder="Email"
         value={email}
+        disabled={loading}
         onChange={(e) => setEmail(e.target.value)}
+        onKeyDown={handleKeyDown}
       />
 
       <input
-        className='input'
+        className="input"
         type="password"
         placeholder="Password"
         value={password}
+        disabled={loading}
         onChange={(e) => setPassword(e.target.value)}
+        onKeyDown={handleKeyDown}
       />
-      
-      <div className='buttons-div'>
-        <button className='submit-button' onClick={handleLogin}>
-          Login
+
+      <div className="buttons-div">
+        <button
+          className="submit-button"
+          onClick={handleLogin}
+          disabled={!canSubmit}
+        >
+          {loading ? "Loading..." : "Login"}
         </button>
-        <button className='submit-button' onClick={handleRegister}>
-          Register
+
+        <button
+          className="submit-button"
+          onClick={handleRegister}
+          disabled={!canSubmit}
+        >
+          {loading ? "Loading..." : "Register"}
         </button>
       </div>
     </div>
-  )
+  );
 }
