@@ -1,5 +1,5 @@
 import { query, safe } from "../lib/supabaseQuery";
-import { getUsers } from "./profilesService";
+import supabase from "../lib/supabaseClient";
 
 export async function getMembersByGroup(groupId) {
     return await safe(
@@ -34,17 +34,23 @@ export async function getUsersInGroup() {
     )
 }
 
+// export async function getUsersWithoutGroup() {
+//   const users = await getUsers();
+//   const usersInGroup = await getUsersInGroup();
+
+//   const ids = new Set(
+//     usersInGroup.map((m) => m.user_id)
+//   );
+
+//   return users.filter(
+//     (u) => !ids.has(u.id)
+//   );
+// }
+
 export async function getUsersWithoutGroup() {
-  const users = await getUsers();
-  const usersInGroup = await getUsersInGroup();
-
-  const ids = new Set(
-    usersInGroup.map((m) => m.user_id)
-  );
-
-  return users.filter(
-    (u) => !ids.has(u.id)
-  );
+    return await safe(
+        supabase.rpc("get_users_without_group")
+    )
 }
 
 export async function removeMember(groupId, userId) {
