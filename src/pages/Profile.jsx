@@ -1,125 +1,77 @@
 import { useProfile } from "../hooks/useProfile";
-import { useState } from "react";
-import errorStringing from "../utils/errorUtils";
-import styles from "./Profile.module.css"
+import styles from "./Profile.module.css";
 import { updateProfile } from "../services/profilesService";
+import { useState } from "react";
+import ProfileForm from "../components/profiles/ProfileForm";
+import { Loading } from "../components/common/Loading";
+import { ErrorMessage } from "../components/common/ErrorMessage";
 
 export default function Profile() {
-    const { profile, loading, error, refetch } = useProfile();
-    const [isEditing, setIsEditing] = useState(false);
-    const [form, setForm] = useState({
-        username: "",
-        bio: "",
-    });
+  const {
+    profile,
+    loading,
+    error,
+    refetch,
+  } = useProfile();
 
-    function startEditing() {
-        setForm({
-            username: profile.username ?? "",
-            bio: profile.bio ?? "",
-        });
-        setIsEditing(true);
-    }
+  const [isEditing, setIsEditing] =
+    useState(false);
 
-    function handleChange(e) {
-        const { name, value } = e.target;
+  async function handleSave(form) {
+    await updateProfile(form);
+    await refetch();
+    setIsEditing(false);
+  }
 
-        setForm(prev => ({
-            ...prev,
-            [name]: value,
-        }));
-    }
+  if (loading) {
+    return <Loading />;
+  }
 
-    async function handleSubmit(e) {
-        e.preventDefault();
-
-        await updateProfile(form);
-        await refetch();
-        setIsEditing(false);
-    }
-
-    if(loading) return <p>Loading...</p>
-    if(error) return <p>Error: {errorStringing(error)}</p>
-
-    if (isEditing) {
-        return (
-            <form className={styles.profileForm} onSubmit={handleSubmit}>
-                <p>Username</p>
-                <input
-                    name="username"
-                    value={form.username}
-                    onChange={handleChange}
-                />
-
-                <p>Bio</p>
-                <textarea
-                    name="bio"
-                    value={form.bio}
-                    onChange={handleChange}
-                />
-
-                <button type="submit">Save</button>
-                <button type="button" onClick={() => setIsEditing(false)}>
-                    Cancel
-                </button>
-            </form>
-        );
-        }
-
+  if (error) {
     return (
-        <div className={styles.profilePage}>
-            <h1>Profile</h1>
-            <header className={styles.profileHeader}>
-                {/* <img
-                className="profile-avatar"
-                src="/default-avatar.png"
-                alt="Profile avatar"
-                /> */}
+      <ErrorMessage error={error} />
+    );
+  }
 
-                <div>
-                <h2>{profile.username}</h2>
-                <p>Bio: {profile.bio}</p>
-                <p>Role: {profile.role}</p>
-                {/* <p>@carin</p>
-                <p>Building Bidaily Report 🚀</p> */}
-                </div>
+  if (isEditing) {
+    return (
+      <ProfileForm
+        profile={profile}
+        onSave={handleSave}
+        onCancel={() =>
+          setIsEditing(false)
+        }
+      />
+    );
+  }
 
-                <button onClick={startEditing}>Edit Profile</button>
-            </header>
+  return (
+    <div className={styles.profilePage}>
+      <h1>Profile</h1>
 
-            {/* <section className={styles.profileStats}>
-                <div>
-                <h3>32</h3>
-                <p>Reports</p>
-                </div>
+      <header
+        className={styles.profileHeader}
+      >
+        <div>
+          <h2>{profile.username}</h2>
 
-                <div>
-                <h3>5</h3>
-                <p>Goals</p>
-                </div>
+          <p>
+            Bio: {profile.bio}
+          </p>
 
-                <div>
-                <h3>18</h3>
-                <p>Days Active</p>
-                </div>
-            </section> */}
-
-            {/* <section className="profile-about">
-                <h2>About</h2>
-                <p>
-                Student developer building a daily reporting platform for teams and
-                friends.
-                </p>
-            </section>
-
-            <section className="profile-goals">
-                <h2>Current Goals</h2>
-                {Goal cards here}
-            </section>
-
-            <section className="profile-recent-activity">
-                <h2>Recent Activity</h2>
-                {Recent reports here}
-            </section> */}
+          <p>
+            Role: {profile.role}
+          </p>
         </div>
+
+        <button
+          onClick={() =>
+            setIsEditing(true)
+          }
+        >
+          Edit Profile
+        </button>
+      </header>
+    </div>
   );
 }
